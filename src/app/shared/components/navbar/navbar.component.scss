@@ -1,0 +1,26 @@
+/* base style */
+.app-navbar .nav-link {
+  color: orange;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* hover, focus, click, active route */
+.app-navbar .nav-link:is(:hover, :focus, :active),
+.app-navbar .nav-item.active .nav-link {
+  background-color: rgb(8, 112, 112);
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* visited */
+.app-navbar .nav-link:visited {
+  color: darkorange;
+}
+
+.navbar{
+  margin-bottom: 20px;
+  position:sticky;
+  top: 0;
+  z-index: 10;
+}

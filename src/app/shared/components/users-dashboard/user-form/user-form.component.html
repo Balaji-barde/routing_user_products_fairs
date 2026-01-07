@@ -1,0 +1,48 @@
+<div class="card p-3">
+  <h3 class="mb-3">Add User</h3>
+
+  <form #userForm="ngForm" (ngSubmit)="addUser()">
+
+    <!-- Name -->
+    <div class="form-group mb-3">
+      <label for="name">Name</label>
+      <input type="text" class="form-control" name="name" id="name" ngModel required>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group mb-3">
+      <label for="email">Email</label>
+      <input type="email" class="form-control" name="email" id="email" ngModel required>
+    </div>
+
+    <!-- Role -->
+    <div class="form-group mb-3">
+      <label>Role</label>
+      <select class="form-control" name="role" ngModel required>
+        <option value="">Select Role</option>
+        <option value="Admin">Admin</option>
+        <option value="Manager">Manager</option>
+        <option value="User">User</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Profile Image URL</label>
+      <input required type="text" class="form-control" name="profileImg" ngModel
+        placeholder="https://example.com/image.jpg">
+    </div>
+
+    <!-- Submit -->
+    <div class="text-end">
+      <button *ngIf="!isInEditMode" class="btn btn-success" type="submit" [disabled]="userForm.invalid">
+        Add User
+      </button>
+      <button  (click)="userUpdate()"
+
+       *ngIf="isInEditMode"   class="btn btn-success" type="button">
+        Update User
+      </button>
+    </div>
+
+  </form>
+</div>

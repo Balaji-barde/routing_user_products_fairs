@@ -1,0 +1,31 @@
+
+<div class="card-container ">
+
+  <mat-card class="user-card">
+
+    <!-- Profile Image -->
+    <img class="img" mat-card-image [src]="userObj.profileImg" alt="userObj image">
+
+    <mat-card-content class="body">
+      <h3>{{ userObj.name }}</h3>
+      <p>{{ userObj.email }}</p>
+      <p><strong>Role:</strong> {{ userObj.role }}</p>
+
+      <!-- Status -->
+      <p
+        class="status"
+        [ngClass]="userObj.isActive ? 'active' : 'inactive'">
+        {{ userObj.isActive ? 'Active' : 'Inactive' }}
+      </p>
+    </mat-card-content>
+
+    <mat-card-actions class="d-flex justify-content-between">
+      <button  [routerLink]="['/users', userObj.id, 'edit']"
+      
+      mat-raised-button color="primary">Edit</button>
+      <button (click)="onRemove(userObj.id)" mat-raised-button color="warn">Remove</button>
+    </mat-card-actions>
+
+  </mat-card>
+
+</div>

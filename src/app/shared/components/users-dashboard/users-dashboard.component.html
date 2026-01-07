@@ -1,0 +1,25 @@
+<div class="row">
+  <div class="col-md-4">
+
+    <ul class="list-group">
+      <li class="list-group-item" *ngFor="let users of usersArr; trackBy: trackByUserId" [routerLink]="users.id"
+        routerLinkActive="active">
+        <span>{{ users.name }}</span>
+
+        <span class="role-badge" [ngClass]="users.role.toLowerCase()">
+          {{ users.role }}
+        </span>
+      </li>
+    </ul>
+  </div>
+  <div class="col-md-4 offset-md-2 mt-4">
+    <div class="d-flex justify-content-end mb-3">
+      <button class="btn btn-primary mr-2" [routerLink]="['add']">
+        + Add User
+      </button>
+
+    </div>
+    <!-- routing child -->
+    <router-outlet></router-outlet>
+  </div>
+</div>

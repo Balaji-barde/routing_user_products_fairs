@@ -1,0 +1,16 @@
+
+<h2 mat-dialog-title>Confirm Action</h2>
+
+<mat-dialog-content>
+  <p>Are you sure you want to continue?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions class=" d-flex justify-content-between">
+  <button mat-button (click)="onClose(false)">
+    Cancel
+  </button>
+
+  <button mat-raised-button color="warn" (click)="onClose(true)">
+    Yes, Confirm
+  </button>
+</mat-dialog-actions>
